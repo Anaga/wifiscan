@@ -1,0 +1,11 @@
+{
+  "id": "esp-9c41",
+  "board": "fake",
+  "fw": "0.1.0",
+  "uptime_ms": 108770,
+  "seq": 18,
+  "found": 1,
+  "networks": [
+    {"ssid": "", "bssid": "02:00:00:00:00:02", "rssi": -71, "channel": 11, "enc": "WPA2"}
+  ]
+}

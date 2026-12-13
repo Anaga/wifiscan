@@ -1,0 +1,15 @@
+{
+  "id": "esp-3fa2",
+  "board": "fake",
+  "fw": "0.1.0",
+  "uptime_ms": 123456,
+  "seq": 42,
+  "found": 5,
+  "networks": [
+    {"ssid": "LabNet-A", "bssid": "02:00:00:00:00:01", "rssi": -48, "channel": 6, "enc": "WPA2"},
+    {"ssid": "LabNet-B", "bssid": "02:00:00:00:00:03", "rssi": -55, "channel": 1, "enc": "WPA2/WPA3"},
+    {"ssid": "Office-Staff", "bssid": "02:00:00:00:00:04", "rssi": -63, "channel": 36, "enc": "WPA2-ENT"},
+    {"ssid": "Guest-Open", "bssid": "02:00:00:00:00:05", "rssi": -70, "channel": 11, "enc": "OPEN"},
+    {"ssid": "Sensors-Old", "bssid": "02:00:00:00:00:06", "rssi": -84, "channel": 6, "enc": "WEP"}
+  ]
+}
