@@ -1,17 +1,19 @@
 # wifiscan
 
-WiFiScan collects WiFi scans (access points only) from ESP32 scanner
-boards over MQTT and makes them available through an API and a web page.
-Fake boards (fake-esp) replace real hardware, so the whole system runs
-without any device.
+WiFiScan collects what small WiFi scanner boards see (access points
+only) and shows it as one table in the browser. Boards are simulated by
+`fake-esp`, which sends exactly the same messages as a real ESP32 board,
+so no hardware is needed.
 
 ## Architecture
 
-    scanner boards / fake-esp --MQTT--> broker --> ingest --> DB <-- api <-- web
+    fake-esp x N --MQTT--> mosquitto --> ingest --SQL--> postgres <--SQL-- api <--HTTP-- web <-- browser
 
-Boards publish status and scan messages to an MQTT broker in the format
-of the message contract. ingest validates and stores them, api serves
-them over HTTP, web shows them. Details: [docs/architecture.md](docs/architecture.md).
+Data goes one way: board -> broker -> ingest -> database -> api -> web
+-> browser. Boards publish status and scan messages in the format of the
+message contract; ingest validates them and stores the valid ones in
+postgres; api serves them as JSON; web shows them. Details:
+[docs/architecture.md](docs/architecture.md).
 
 The message contract is the single source of truth for everything that
 reads board messages: [docs/contract.md](docs/contract.md), with a JSON
