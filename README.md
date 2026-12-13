@@ -29,6 +29,9 @@ Schema in [docs/contract.schema.json](docs/contract.schema.json).
     docs/architecture.md   the services and how data flows
     samples/               example messages, valid and invalid
     services/fake-esp/     fake ESP32 scanner board (Python)
+    services/ingest/       MQTT -> PostgreSQL (Python)
+    services/api/          HTTP JSON API over the database (Python, FastAPI)
+    services/web/          the page: static HTML, JS, CSS
     deploy/                DevOps team area - Compose, nginx, deployment
 
 Each Python service is self-contained: its own `requirements.txt`,
@@ -41,6 +44,9 @@ test it.
 | Service  | What it does | Docs |
 |----------|--------------|------|
 | fake-esp | behaves like an ESP32 scanner board, publishes scans to MQTT | [services/fake-esp/README.md](services/fake-esp/README.md) |
+| ingest   | validates the boards' messages and stores them in PostgreSQL | [services/ingest/README.md](services/ingest/README.md) |
+| api      | read-only JSON API over the database, health and version endpoints | [services/api/README.md](services/api/README.md) |
+| web      | static page with the Devices and Networks tables | [services/web/README.md](services/web/README.md) |
 
 ## License
 

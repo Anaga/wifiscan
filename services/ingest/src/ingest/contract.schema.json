@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Anaga/wifiscan/docs/contract.schema.json",
+  "title": "WiFiScan scan payload",
+  "description": "Payload of <prefix>/<id>/scan. See docs/contract.md. Sort order and the found/30 rule are not expressible here and are checked in code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "board", "fw", "uptime_ms", "seq", "found", "networks"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^esp-[0-9a-f]{4}$"
+    },
+    "board": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fw": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uptime_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "found": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "networks": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/network"
+      }
+    }
+  },
+  "$defs": {
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ssid", "bssid", "rssi", "channel", "enc"],
+      "properties": {
+        "ssid": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "bssid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$"
+        },
+        "rssi": {
+          "type": "integer",
+          "minimum": -120,
+          "maximum": 0
+        },
+        "channel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 196
+        },
+        "enc": {
+          "enum": ["OPEN", "WEP", "WPA", "WPA2", "WPA2-ENT", "WPA3", "WPA2/WPA3", "OTHER"]
+        },
+        "hidden": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["hidden"]
+          },
+          "then": {
+            "properties": {
+              "ssid": {
+                "const": ""
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ssid": {
+                "const": ""
+              }
+            }
+          },
+          "then": {
+            "required": ["hidden"]
+          }
+        }
+      ]
+    }
+  }
+}
