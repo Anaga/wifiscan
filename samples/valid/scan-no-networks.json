@@ -1,0 +1,9 @@
+{
+  "id": "esp-0b7e",
+  "board": "fake",
+  "fw": "0.1.0",
+  "uptime_ms": 5012,
+  "seq": 0,
+  "found": 0,
+  "networks": []
+}

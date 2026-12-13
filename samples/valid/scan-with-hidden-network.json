@@ -1,0 +1,13 @@
+{
+  "id": "esp-9c41",
+  "board": "fake",
+  "fw": "0.1.0",
+  "uptime_ms": 108770,
+  "seq": 18,
+  "found": 3,
+  "networks": [
+    {"ssid": "Office-Staff", "bssid": "02:00:00:00:00:04", "rssi": -52, "channel": 36, "enc": "WPA2-ENT"},
+    {"ssid": "", "bssid": "02:00:00:00:00:02", "rssi": -71, "channel": 11, "enc": "WPA2", "hidden": true},
+    {"ssid": "LabNet-A", "bssid": "02:00:00:00:00:01", "rssi": -78, "channel": 6, "enc": "WPA2"}
+  ]
+}
