@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WiFiScan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="banner" class="banner">
+    <h1>WiFiScan</h1>
+    <p id="version-info">version: loading...</p>
+  </header>
+
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <main>
+    <section>
+      <h2>Devices</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Board id</th>
+            <th>Type</th>
+            <th>Firmware</th>
+            <th>Status</th>
+            <th class="num">Last message</th>
+            <th class="num">Networks</th>
+            <th class="num">Last seq</th>
+          </tr>
+        </thead>
+        <tbody id="boards-body">
+          <tr><td colspan="7" class="empty">Loading...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Networks</h2>
+        <label>Board
+          <select id="board-filter">
+            <option value="">all boards</option>
+          </select>
+        </label>
+      </div>
+      <p id="networks-note" class="note"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>SSID</th>
+            <th>BSSID</th>
+            <th class="num">Channel</th>
+            <th>Encryption</th>
+            <th class="num">Best RSSI</th>
+            <th class="num">Boards</th>
+            <th>RSSI per board</th>
+            <th>Last seen</th>
+          </tr>
+        </thead>
+        <tbody id="networks-body">
+          <tr><td colspan="8" class="empty">Loading...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer id="updated" class="note"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

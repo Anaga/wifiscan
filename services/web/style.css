@@ -1,0 +1,135 @@
+:root {
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --line: #d9dce1;
+  --row-alt: #f6f7f9;
+  --error-bg: #fdecea;
+  --error-text: #8a1c12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+}
+
+.banner {
+  padding: 12px 16px;
+  background: #1f4fbf;
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.banner p {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-bottom: 1px solid var(--error-text);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 16px;
+}
+
+section {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--row-alt);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.empty,
+.note {
+  color: var(--muted);
+}
+
+.note {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+footer {
+  padding: 0 16px 16px;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status-online {
+  color: #1b7a33;
+}
+
+.status-stale {
+  color: #9a6700;
+}
+
+.status-offline {
+  color: #b3261e;
+}
+
+.hidden-ssid {
+  font-style: italic;
+  color: var(--muted);
+}
