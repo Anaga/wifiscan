@@ -2,10 +2,10 @@
 name = "api"
 version = "0.1.0"
 description = "Read-only HTTP JSON API over the WiFiScan database"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]

@@ -127,12 +127,12 @@ FastAPI also serves its generated docs at `/docs` and `/openapi.json`.
 
 ## Run it locally
 
-You need Python 3.12 and the PostgreSQL database that `ingest` writes
+You need Python 3.14 and the PostgreSQL database that `ingest` writes
 to (see [../ingest/README.md](../ingest/README.md)). From a fresh clone:
 
     git clone https://github.com/Anaga/wifiscan.git
     cd wifiscan/services/api
-    python3.12 -m venv .venv
+    python3.14 -m venv .venv
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     cd src

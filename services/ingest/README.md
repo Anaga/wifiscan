@@ -83,7 +83,7 @@ Old rows are not deleted yet.
 
 ## Run it locally
 
-You need Python 3.12, an MQTT broker and PostgreSQL.
+You need Python 3.14, an MQTT broker and PostgreSQL.
 
 - Broker: install Mosquitto and start it, see
   [../fake-esp/README.md](../fake-esp/README.md).
@@ -98,7 +98,7 @@ From a fresh clone:
 
     git clone https://github.com/Anaga/wifiscan.git
     cd wifiscan/services/ingest
-    python3.12 -m venv .venv
+    python3.14 -m venv .venv
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     cd src

@@ -71,7 +71,7 @@ board produces the same scans after a restart. Two boards with the same
 
 ## Run it locally
 
-You need Python 3.12 and an MQTT broker. For a local broker, install
+You need Python 3.14 and an MQTT broker. For a local broker, install
 Mosquitto (e.g. `brew install mosquitto` or `apt install mosquitto
 mosquitto-clients`) and start it in a separate terminal:
 
@@ -81,7 +81,7 @@ From a fresh clone:
 
     git clone https://github.com/Anaga/wifiscan.git
     cd wifiscan/services/fake-esp
-    python3.12 -m venv .venv
+    python3.14 -m venv .venv
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     cd src

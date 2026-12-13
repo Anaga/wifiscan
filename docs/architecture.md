@@ -39,7 +39,7 @@ Data goes one way: board -> broker -> ingest -> database -> api -> web
 | api       | Read-only HTTP JSON API over the database; health and version endpoints | `services/api` | postgres (SQL) | 8000 |
 | web       | Static page (HTML, JS, CSS) that shows the tables | `services/web` | api (HTTP, from the browser) | decided by DevOps |
  
-`fake-esp`, `ingest` and `api` are Python 3.12 programs. `web` is plain
+`fake-esp`, `ingest` and `api` are Python 3.14 programs. `web` is plain
 static files, no build step. `mosquitto` and `postgres` are not written
 here - they are standard images or packages.
  
